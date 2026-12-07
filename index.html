@@ -345,6 +345,74 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 }
 
+
+/* Organização da página inicial e leitura em telas pequenas */
+.tec-video { margin: 0 auto 34px; }
+.esp-card-desc { font-size: .85rem; line-height: 1.6; color:#FFF9F1; }
+@media(min-width:981px) { .section-especialidades .esp-card-img { min-height: 300px !important; } }
+@media(min-width:981px) and (max-width:1200px) { .nav-links { gap:.9rem; } .nav-links a { letter-spacing:.1em; } }
+.esp-card-overlay { background: linear-gradient(0deg,rgba(28,22,18,.86),rgba(28,22,18,.12)); }
+.insta-summary { max-width: 540px; margin: 0 auto 1.5rem; text-align:center; line-height:1.7; }
+.final-appointment { padding: clamp(48px,6vw,88px) 22px; text-align:center; background:#F2EDE6; }
+.final-appointment > p:not(.section-label) { max-width: 570px; margin: 18px auto 26px; line-height:1.7; }
+.final-appointment-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+#especialidades,#tecnologias,#sobre,#preocupacoes,#localizacao,#faq { scroll-margin-top: 100px; }
+@media(max-width:640px) {
+  .section-sobre,.section-preocupacoes,.section-especialidades,.section-encontrar,.section-faq,.section-instagram,.section-localizacao { padding-top: 3.5rem; padding-bottom:3.5rem; }
+  .final-appointment-actions { flex-direction:column; align-items:stretch; }
+  .final-appointment-actions a { text-align:center; }
+  .esp-card-desc { font-size:.85rem; }
+  .hero-actions { gap:12px; }
+  .hero-actions a,.final-appointment-actions a { min-height:44px; }
+}
+
+
+/* Cards editoriais: imagens independentes do conteúdo, sem sobreposição. */
+.section-especialidades { padding-inline:clamp(18px,5vw,76px); }
+.section-especialidades .esp-header { width:min(1160px,100%); margin:0 auto 32px; text-align:center; }
+.section-especialidades .esp-cards {
+  width:min(1160px,100%); margin:0 auto; background:transparent;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch;
+}
+.section-especialidades .esp-card-img {
+  display:flex; flex-direction:column; height:auto!important; min-height:0!important;
+  aspect-ratio:auto!important; background:#FAF8F5; border:1px solid var(--border);
+  border-radius:5px; overflow:hidden;
+}
+.section-especialidades .esp-card-photo {
+  position:static; inset:auto; display:block; width:100%; height:auto;
+  aspect-ratio:3/2; object-fit:cover; object-position:center!important; transform:none!important;
+  flex:none; background:#F2EDE6;
+}
+.section-especialidades .esp-card-img:nth-child(3) .esp-card-photo {
+  object-fit:contain; padding:12px; box-sizing:border-box;
+}
+.section-especialidades .esp-card-content {
+  position:static; display:flex; flex-direction:column; flex:1; padding:24px;
+  color:var(--text); min-width:0;
+}
+.section-especialidades .esp-card-tag {
+  align-self:flex-start; color:var(--gold-dark); border:0; padding:0;
+  font-size:.67rem; line-height:1.5; letter-spacing:.12em;
+}
+.section-especialidades .esp-card-title {
+  color:var(--text); font-size:clamp(1.45rem,2.4vw,1.9rem); text-shadow:none;
+}
+.section-especialidades .esp-card-desc {
+  color:var(--text-sec); font-size:.9rem; line-height:1.65; text-shadow:none; margin:0 0 16px;
+}
+.section-especialidades .esp-card-link {
+  margin-top:auto; color:var(--gold-dark); background:transparent; border:1px solid var(--gold-dark);
+  text-shadow:none; padding:10px 12px; white-space:normal; line-height:1.5;
+}
+.section-especialidades .esp-card-link:hover { background:#F2EDE6; transform:none; }
+.section-especialidades .esp-card-link:focus-visible { outline:2px solid var(--gold-dark); outline-offset:3px; }
+@media(max-width:980px) { .section-especialidades .esp-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) {
+  .section-especialidades .esp-cards { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .section-especialidades .esp-card-content { padding:20px; }
+}
+
 </style>
 
 </head>
@@ -378,6 +446,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#preocupacoes">Tratamentos</a></li>
     <li><a href="#especialidades">Áreas de Atuação</a></li>
+    <li><a href="#tecnologias">Tecnologias</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#localizacao">Localização</a></li>
   </ul>
@@ -391,6 +460,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="#sobre" onclick="toggleMenu()">Sobre</a>
   <a href="#preocupacoes" onclick="toggleMenu()">Tratamentos</a>
   <a href="#especialidades" onclick="toggleMenu()">Áreas de Atuação</a>
+  <a href="#tecnologias" onclick="toggleMenu()">Tecnologias</a>
   <a href="#faq" onclick="toggleMenu()">FAQ</a>
   <a href="#localizacao" onclick="toggleMenu()">Localização</a>
   <a href="https://www.doctoralia.com.br/z/WUoyZS" class="mobile-cta" onclick="toggleMenu()">Agendar Consulta Particular</a>
@@ -404,18 +474,220 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="hero-content">
     <p class="hero-eyebrow">Pele · Cabelos · Couro Cabeludo · Tecnologia</p>
-    <h1 class="hero-title">Dra. Ilana Dornelas<br><em>Saúde da Pele e dos Cabelos</em></h1>
+    <h1 class="hero-title">Dra. Ilana Dornelas<br><em>Saúde da pele, cabelos e estética</em></h1>
     <p class="hero-sub">Médica · CRM-SP 283715 · São Paulo</p>
     <p class="hero-particular">Atendimento particular na Vila Olímpia, em Moema e no Itaim Bibi</p>
-    <p class="hero-desc">Avaliação individualizada, cuidado baseado em evidências e plano definido de acordo com as necessidades de cada paciente.</p>
+    <p class="hero-desc">Cuidado médico individualizado, com foco em naturalidade, saúde e tecnologias selecionadas conforme avaliação.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar Consulta Particular</a>
-      <a href="#sobre" class="btn-ghost" aria-label="Ir para seção Sobre a Dra. Ilana">Conheça a Dra. Ilana →</a>
+      <a href="#especialidades" class="btn-ghost">Conheça os tratamentos →</a>
 
     </div>
   </div>
-  <div class="hero-scroll" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0" aria-label="Rolar para próxima seção">
+  <div class="hero-scroll" onclick="document.getElementById('especialidades').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0" aria-label="Rolar para próxima seção">
     <span></span>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades" class="section-especialidades">
+  <div class="esp-header">
+    <p class="section-label">Áreas de atuação</p>
+    <h2 class="section-title">Serviços &<br><em>Tratamentos</em></h2>
+  </div>
+  <div class="esp-cards">
+    <div class="esp-card-img">
+      <img class="esp-card-photo" src="assets/images/cards/estetica-facial-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de cuidado facial">
+      <div class="esp-card-content">
+        <div class="esp-card-tag">Para o seu rosto</div>
+        <h3 class="esp-card-title">Estética Facial</h3>
+        <p class="esp-card-desc">Prevenção e tratamento de rugas e linhas de expressão, com protocolo definido individualmente em consulta.</p>
+      </div>
+    </div>
+
+    <div class="esp-card-img esp-card-img--destaque">
+      <img class="esp-card-photo" src="assets/images/cards/saude-capilar-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de avaliação dos cabelos e couro cabeludo">
+      <div class="esp-card-content">
+        <div class="esp-card-tag esp-card-tag--gold">Cabelos e couro cabeludo</div>
+        <h3 class="esp-card-title">Saúde Capilar</h3>
+        <p class="esp-card-desc">Avaliação de queda de cabelo, afinamento dos fios e alterações do couro cabeludo. Em casos selecionados, o laser pode complementar o tratamento, conforme a causa da queda e a indicação médica.</p>
+        <a class="esp-card-link" href="/queda-de-cabelo-sao-paulo/">Saiba mais sobre queda de cabelo →</a>
+      </div>
+    </div>
+
+    <div class="esp-card-img">
+      <img class="esp-card-photo" src="assets/images/tecnologias/etherea-mx.webp" width="640" height="480" loading="lazy" alt="Equipamento Etherea-MX">
+      <div class="esp-card-content">
+        <div class="esp-card-tag">Tecnologia</div>
+        <h3 class="esp-card-title">Laser & Tecnologia</h3>
+        <p class="esp-card-desc">IPL, laser fracionado, radiofrequência, ultrassom microfocado e outros recursos utilizados conforme avaliação médica.</p>
+        <a class="esp-card-link" href="/lasers-sao-paulo/">Conheça os lasers e tecnologias →</a>
+      </div>
+    </div>
+
+    <div class="esp-card-img">
+      <img class="esp-card-photo" src="assets/images/cards/avaliacao-pele-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de avaliação clínica da pele">
+      <div class="esp-card-content">
+        <div class="esp-card-tag">Clínica</div>
+        <h3 class="esp-card-title">Avaliação da Pele</h3>
+        <p class="esp-card-desc">Avaliação médica de acne, manchas, rosácea, dermatites, irritações e outras alterações da pele.</p>
+        <a class="esp-card-link" href="/avaliacao-dermatologica-sao-paulo/">Saiba mais sobre avaliação dermatológica →</a>
+      </div>
+    </div>
+
+    <div class="esp-card-img">
+      <img class="esp-card-photo" src="assets/images/cards/procedimentos-pele-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de materiais para procedimentos médicos">
+      <div class="esp-card-content">
+        <div class="esp-card-tag">Procedimentos</div>
+        <h3 class="esp-card-title">Procedimentos na Pele</h3>
+        <p class="esp-card-desc">Avaliação de alterações cutâneas e realização de procedimentos médicos quando houver indicação clínica.</p>
+      </div>
+    </div>
+
+    <div class="esp-card-img">
+      <img class="esp-card-photo" src="assets/images/cards/skincare-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de produtos de cuidados com a pele">
+      <div class="esp-card-content">
+        <div class="esp-card-tag">Skincare</div>
+        <h3 class="esp-card-title">Skincare Personalizado</h3>
+        <p class="esp-card-desc">Rotina de cuidados definida em consulta médica para o seu tipo de pele.</p>
+      </div>
+    </div>
+  </div>
+  <p style="max-width:1100px;margin:16px auto 0;text-align:center;font-size:.8rem;color:#665c51">Imagens ilustrativas, exceto a fotografia do equipamento Etherea-MX.</p>
+</section>
+
+<!-- TECNOLOGIAS -->
+<section id="tecnologias" class="section-tecnologias" aria-labelledby="tecnologias-title">
+  <div class="tec-header">
+    <p class="section-label">Recursos disponíveis</p>
+    <h2 id="tecnologias-title" class="section-title">Tecnologias utilizadas<br><em>no cuidado da pele e dos cabelos</em></h2>
+    <p class="tec-intro">A escolha da tecnologia depende da avaliação médica e do objetivo de cada paciente. Além das aplicações na pele, alguns tipos de laser podem complementar o cuidado capilar em casos selecionados. A indicação e o protocolo são definidos em consulta.</p>
+  </div>
+
+  <div class="tec-video" aria-labelledby="etherea-video-title">
+    <h3 id="etherea-video-title">Conheça as tecnologias com a Dra. Ilana: Etherea-MX</h3>
+    <iframe src="https://www.youtube-nocookie.com/embed/DgsZXXZk90k"
+      title="Dra. Ilana Dornelas apresenta o Laser Etherea-MX"
+      width="640" height="360" loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <p>Dra. Ilana Dornelas explica a tecnologia e suas aplicações, conforme avaliação médica.</p>
+  </div>
+  <div class="tec-grid">
+    <article class="tec-card">
+      <div class="tec-media"><img src="assets/images/tecnologias/ultraformer-mpt.webp" alt="Equipamento Ultraformer MPT" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="tec-body"><div class="tec-kicker">Ultrassom micro e macrofocado</div><h3 class="tec-title">Ultraformer MPT</h3><p class="tec-desc">Plataforma com modo micropulsado. Pode ser considerada na avaliação de flacidez, mudanças de contorno facial ou corporal e papada, conforme a causa.</p></div>
+    </article>
+    <article class="tec-card">
+      <div class="tec-media"><img src="assets/images/tecnologias/linear-z.webp" alt="Equipamento Linear Z" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="tec-body"><div class="tec-kicker">Ultrassom focalizado</div><h3 class="tec-title">Linear Z</h3><p class="tec-desc">Permite aplicações em pontos ou em linha. É uma opção a ser avaliada para flacidez leve a moderada e definição do contorno da mandíbula, incluindo a região abaixo do queixo.</p></div>
+    </article>
+    <article class="tec-card">
+      <div class="tec-media"><img src="assets/images/tecnologias/fotona.webp" alt="Equipamento Fotona" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="tec-body"><div class="tec-kicker">Laser Er:YAG e Nd:YAG</div><h3 class="tec-title">Fotona</h3><p class="tec-desc">A plataforma permite diferentes protocolos. O Fotona 4D combina etapas intraorais e externas para casos selecionados de rejuvenescimento facial, conforme avaliação médica.</p></div>
+    </article>
+    <article class="tec-card">
+      <div class="tec-media"><img src="assets/images/tecnologias/duoglide.webp" alt="Equipamento DuoGlide" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="tec-body"><div class="tec-kicker">Laser fracionado híbrido</div><h3 class="tec-title">DuoGlide</h3><p class="tec-desc">Combina CO₂ com laser não ablativo de 1.540 nm. Pode ser avaliado para resurfacing em casos selecionados de rugas, cicatrizes e alterações de textura.</p></div>
+    </article>
+    <article class="tec-card">
+      <div class="tec-media"><img src="assets/images/tecnologias/etherea-mx.webp" alt="Equipamento Etherea-MX" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="tec-body"><div class="tec-kicker">Plataforma de laser e luz intensa pulsada</div><h3 class="tec-title">Etherea-MX</h3><p class="tec-desc">Conta com diferentes aplicadores. A escolha depende da alteração a ser avaliada, como manchas solares, vermelhidão facial ou vasinhos, e das características da pele.</p></div>
+    </article>
+    <article class="tec-card">
+      <div class="tec-body"><div class="tec-kicker">Radiofrequência monopolar</div><h3 class="tec-title">Volnewmer</h3><p class="tec-desc">Utiliza radiofrequência de 6,78 MHz com resfriamento por água. Pode ser considerada quando a queixa é perda de firmeza da pele, inclusive no rosto e no pescoço.</p></div>
+    </article>
+    <article class="tec-card">
+      <div class="tec-body"><div class="tec-kicker">Laser fracionado híbrido</div><h3 class="tec-title">Alma Hybrid</h3><p class="tec-desc">Combina CO₂ ablativo com laser não ablativo de 1.570 nm. Pode ser considerado em casos selecionados de cicatrizes de acne, estrias, rugas e alterações de textura.</p></div>
+    </article>
+  </div>
+
+  <p class="tec-note">Imagens fornecidas pela clínica. A indicação de cada tecnologia depende de avaliação médica.</p>
+  <div class="tec-cta"><a class="btn-ghost" href="/lasers-sao-paulo/">Conheça os lasers e tecnologias →</a> <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar uma avaliação</a></div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="section-sobre">
+  <div class="sobre-grid">
+    <div class="sobre-photo-wrap">
+      <div class="sobre-photo-placeholder">
+        <img src="assets/images/dra-ilana-sobre.jpg" alt="Dra. Ilana Dornelas" class="sobre-photo">
+      </div>
+      <div class="sobre-crm">CRM-SP 283715</div>
+    </div>
+    <div class="sobre-content">
+      <p class="section-label">Conheça a médica</p>
+      <h2 class="section-title">Dra. Ilana<br><em>Dornelas</em></h2>
+      <p class="sobre-text">Médica com atuação voltada à <strong>saúde da pele, cabelos e couro cabeludo</strong>, além de cuidados estéticos e tecnologias aplicadas ao atendimento médico.</p>
+      <p class="sobre-text">Atendimento com abordagem individualizada — cada paciente recebe avaliação médica e um plano de cuidados definido de acordo com suas necessidades.</p>
+      <div class="sobre-diferenciais">
+        <div class="diferencial">
+          <div class="diferencial-icon">◈</div>
+          <div>
+            <div class="diferencial-title">Tecnologia aplicada ao cuidado</div>
+            <div class="diferencial-desc">Recursos selecionados conforme indicação e avaliação médica</div>
+          </div>
+        </div>
+        <div class="divider-gold"></div>
+        <div class="diferencial">
+          <div class="diferencial-icon">✦</div>
+          <div>
+            <div class="diferencial-title">Cuidado individualizado</div>
+            <div class="diferencial-desc">Condutas definidas de acordo com cada caso</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREOCUPAÇÕES -->
+<section id="preocupacoes" class="section-preocupacoes">
+  <div class="preo-inner">
+    <div class="preo-left">
+      <p class="section-label">Você se identifica?</p>
+      <h2 class="section-title">Entendo suas<br><em>preocupações...</em></h2>
+      <ul class="preo-list">
+        <li>Sua pele não está mais tão firme e luminosa como antes</li>
+        <li>Queda de cabelo excessiva ou afinamento dos fios</li>
+        <li>Manchas, acne ou irritações que não somem</li>
+        <li>Desejo de manter naturalidade nos cuidados estéticos</li>
+        <li>Alterações na saúde dos fios e do couro cabeludo</li>
+        <li>Sinais ou alterações na pele que precisam de avaliação médica</li>
+      </ul>
+      <p class="preo-cta-text">A avaliação médica permite compreender cada queixa e definir os cuidados mais adequados de forma individualizada.</p>
+      <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar avaliação</a>
+    </div>
+    <div class="preo-right">
+      <div class="preo-image-placeholder">
+        <div class="preo-ornament"></div>
+        <p class="preo-quote">"A beleza é uma consequência<br>do cuidado científico."</p>
+        <p class="preo-quote-autor">— Dra. Ilana Dornelas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ VAI ENCONTRAR -->
+<section class="section-encontrar">
+  <p class="section-label" style="text-align:center">O que você irá encontrar</p>
+  <h2 class="section-title" style="text-align:center;margin-bottom:3rem">Estrutura &<br><em>Diferenciais</em></h2>
+  <div class="encontrar-grid">
+    <div class="encontrar-card">
+      <div class="encontrar-icon">◈</div>
+      <h3 class="encontrar-title">Tecnologia</h3>
+      <p class="encontrar-desc">Recursos e tecnologias utilizados conforme avaliação e indicação médica.</p>
+    </div>
+    <div class="encontrar-card">
+      <div class="encontrar-icon">✦</div>
+      <h3 class="encontrar-title">Infraestrutura</h3>
+      <p class="encontrar-desc">Consultório moderno e acolhedor, com privacidade e conforto.</p>
+    </div>
+    <div class="encontrar-card">
+      <div class="encontrar-icon">◎</div>
+      <h3 class="encontrar-title">Atualização</h3>
+      <p class="encontrar-desc">Atualização profissional contínua em cursos, congressos e eventos médicos.</p>
+    </div>
   </div>
 </section>
 
@@ -572,213 +844,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- SOBRE -->
-<section id="sobre" class="section-sobre">
-  <div class="sobre-grid">
-    <div class="sobre-photo-wrap">
-      <div class="sobre-photo-placeholder">
-        <img src="assets/images/dra-ilana-sobre.jpg" alt="Dra. Ilana Dornelas" class="sobre-photo">
-      </div>
-      <div class="sobre-crm">CRM-SP 283715</div>
-    </div>
-    <div class="sobre-content">
-      <p class="section-label">Conheça a médica</p>
-      <h2 class="section-title">Dra. Ilana<br><em>Dornelas</em></h2>
-      <p class="sobre-text">Médica com atuação voltada à <strong>saúde da pele, cabelos e couro cabeludo</strong>, além de cuidados estéticos e tecnologias aplicadas ao atendimento médico.</p>
-      <p class="sobre-text">Atendimento com abordagem individualizada — cada paciente recebe avaliação médica e um plano de cuidados definido de acordo com suas necessidades.</p>
-      <div class="sobre-diferenciais">
-        <div class="diferencial">
-          <div class="diferencial-icon">◈</div>
-          <div>
-            <div class="diferencial-title">Tecnologia aplicada ao cuidado</div>
-            <div class="diferencial-desc">Recursos selecionados conforme indicação e avaliação médica</div>
-          </div>
-        </div>
-        <div class="divider-gold"></div>
-        <div class="diferencial">
-          <div class="diferencial-icon">✦</div>
-          <div>
-            <div class="diferencial-title">Cuidado individualizado</div>
-            <div class="diferencial-desc">Condutas definidas de acordo com cada caso</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PREOCUPAÇÕES -->
-<section id="preocupacoes" class="section-preocupacoes">
-  <div class="preo-inner">
-    <div class="preo-left">
-      <p class="section-label">Você se identifica?</p>
-      <h2 class="section-title">Entendo suas<br><em>preocupações...</em></h2>
-      <ul class="preo-list">
-        <li>Sua pele não está mais tão firme e luminosa como antes</li>
-        <li>Queda de cabelo excessiva ou afinamento dos fios</li>
-        <li>Manchas, acne ou irritações que não somem</li>
-        <li>Desejo de manter naturalidade nos cuidados estéticos</li>
-        <li>Alterações na saúde dos fios e do couro cabeludo</li>
-        <li>Sinais ou alterações na pele que precisam de avaliação médica</li>
-      </ul>
-      <p class="preo-cta-text">A avaliação médica permite compreender cada queixa e definir os cuidados mais adequados de forma individualizada.</p>
-      <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar avaliação</a>
-    </div>
-    <div class="preo-right">
-      <div class="preo-image-placeholder">
-        <div class="preo-ornament"></div>
-        <p class="preo-quote">"A beleza é uma consequência<br>do cuidado científico."</p>
-        <p class="preo-quote-autor">— Dra. Ilana Dornelas</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ESPECIALIDADES -->
-<section id="especialidades" class="section-especialidades">
-  <div class="esp-header">
-    <p class="section-label">Áreas de atuação</p>
-    <h2 class="section-title">Serviços &<br><em>Tratamentos</em></h2>
-  </div>
-  <div class="esp-cards">
-    <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/estetica-facial.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de cuidado facial">
-      <div class="esp-card-overlay"></div>
-      <div class="esp-card-content">
-        <div class="esp-card-tag">Para o seu rosto</div>
-        <h3 class="esp-card-title">Estética Facial</h3>
-        <p class="esp-card-desc">Prevenção e tratamento de rugas e linhas de expressão, com protocolo definido individualmente em consulta.</p>
-      </div>
-    </div>
-
-    <div class="esp-card-img esp-card-img--destaque">
-      <img class="esp-card-photo" src="assets/images/cards/saude-capilar.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de avaliação dos cabelos e couro cabeludo">
-      <div class="esp-card-overlay"></div>
-      <div class="esp-card-content">
-        <div class="esp-card-tag esp-card-tag--gold">Cabelos e couro cabeludo</div>
-        <h3 class="esp-card-title">Saúde Capilar</h3>
-        <p class="esp-card-desc">Avaliação de queda de cabelo, afinamento dos fios e alterações do couro cabeludo. Em casos selecionados, o laser pode complementar o tratamento, conforme a causa da queda e a indicação médica.</p>
-        <a class="esp-card-link" href="/queda-de-cabelo-sao-paulo/">Saiba mais sobre queda de cabelo →</a>
-      </div>
-    </div>
-
-    <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/laser-tecnologia.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de tecnologia aplicada ao cuidado da pele">
-      <div class="esp-card-overlay"></div>
-      <div class="esp-card-content">
-        <div class="esp-card-tag">Tecnologia</div>
-        <h3 class="esp-card-title">Laser & Tecnologia</h3>
-        <p class="esp-card-desc">IPL, laser fracionado, radiofrequência, ultrassom microfocado e outros recursos utilizados conforme avaliação médica.</p>
-        <a class="esp-card-link" href="/lasers-sao-paulo/">Conheça os lasers e tecnologias →</a>
-      </div>
-    </div>
-
-    <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/avaliacao-pele.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de avaliação clínica da pele">
-      <div class="esp-card-overlay"></div>
-      <div class="esp-card-content">
-        <div class="esp-card-tag">Clínica</div>
-        <h3 class="esp-card-title">Avaliação da Pele</h3>
-        <p class="esp-card-desc">Avaliação médica de acne, manchas, rosácea, dermatites, irritações e outras alterações da pele.</p>
-        <a class="esp-card-link" href="/avaliacao-dermatologica-sao-paulo/">Saiba mais sobre avaliação dermatológica →</a>
-      </div>
-    </div>
-
-    <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/procedimentos-pele.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de procedimento realizado na pele">
-      <div class="esp-card-overlay"></div>
-      <div class="esp-card-content">
-        <div class="esp-card-tag">Procedimentos</div>
-        <h3 class="esp-card-title">Procedimentos na Pele</h3>
-        <p class="esp-card-desc">Avaliação de alterações cutâneas e realização de procedimentos médicos quando houver indicação clínica.</p>
-      </div>
-    </div>
-
-    <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/skincare.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de produtos de cuidados com a pele">
-      <div class="esp-card-overlay"></div>
-      <div class="esp-card-content">
-        <div class="esp-card-tag">Skincare</div>
-        <h3 class="esp-card-title">Skincare Personalizado</h3>
-        <p class="esp-card-desc">Rotina de cuidados definida em consulta médica para o seu tipo de pele.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TECNOLOGIAS -->
-<section id="tecnologias" class="section-tecnologias" aria-labelledby="tecnologias-title">
-  <div class="tec-header">
-    <p class="section-label">Recursos disponíveis</p>
-    <h2 id="tecnologias-title" class="section-title">Tecnologias utilizadas<br><em>no cuidado da pele e dos cabelos</em></h2>
-    <p class="tec-intro">A escolha da tecnologia depende da avaliação médica e do objetivo de cada paciente. Além das aplicações na pele, alguns tipos de laser podem complementar o cuidado capilar em casos selecionados. A indicação e o protocolo são definidos em consulta.</p>
-  </div>
-
-  <div class="tec-grid">
-    <article class="tec-card">
-      <div class="tec-media"><img src="assets/images/tecnologias/ultraformer-mpt.webp" alt="Equipamento Ultraformer MPT" width="640" height="480" loading="lazy" decoding="async"></div>
-      <div class="tec-body"><div class="tec-kicker">Ultrassom micro e macrofocado</div><h3 class="tec-title">Ultraformer MPT</h3><p class="tec-desc">Plataforma com modo micropulsado. Pode ser considerada na avaliação de flacidez, mudanças de contorno facial ou corporal e papada, conforme a causa.</p></div>
-    </article>
-    <article class="tec-card">
-      <div class="tec-media"><img src="assets/images/tecnologias/linear-z.webp" alt="Equipamento Linear Z" width="640" height="480" loading="lazy" decoding="async"></div>
-      <div class="tec-body"><div class="tec-kicker">Ultrassom focalizado</div><h3 class="tec-title">Linear Z</h3><p class="tec-desc">Permite aplicações em pontos ou em linha. É uma opção a ser avaliada para flacidez leve a moderada e definição do contorno da mandíbula, incluindo a região abaixo do queixo.</p></div>
-    </article>
-    <article class="tec-card">
-      <div class="tec-media"><img src="assets/images/tecnologias/fotona.webp" alt="Equipamento Fotona" width="640" height="480" loading="lazy" decoding="async"></div>
-      <div class="tec-body"><div class="tec-kicker">Laser Er:YAG e Nd:YAG</div><h3 class="tec-title">Fotona</h3><p class="tec-desc">A plataforma permite diferentes protocolos. O Fotona 4D combina etapas intraorais e externas para casos selecionados de rejuvenescimento facial, conforme avaliação médica.</p></div>
-    </article>
-    <article class="tec-card">
-      <div class="tec-media"><img src="assets/images/tecnologias/duoglide.webp" alt="Equipamento DuoGlide" width="640" height="480" loading="lazy" decoding="async"></div>
-      <div class="tec-body"><div class="tec-kicker">Laser fracionado híbrido</div><h3 class="tec-title">DuoGlide</h3><p class="tec-desc">Combina CO₂ com laser não ablativo de 1.540 nm. Pode ser avaliado para resurfacing em casos selecionados de rugas, cicatrizes e alterações de textura.</p></div>
-    </article>
-    <article class="tec-card">
-      <div class="tec-media"><img src="assets/images/tecnologias/etherea-mx.webp" alt="Equipamento Etherea-MX" width="640" height="480" loading="lazy" decoding="async"></div>
-      <div class="tec-body"><div class="tec-kicker">Plataforma de laser e luz intensa pulsada</div><h3 class="tec-title">Etherea-MX</h3><p class="tec-desc">Conta com diferentes aplicadores. A escolha depende da alteração a ser avaliada, como manchas solares, vermelhidão facial ou vasinhos, e das características da pele.</p></div>
-    </article>
-    <article class="tec-card">
-      <div class="tec-body"><div class="tec-kicker">Radiofrequência monopolar</div><h3 class="tec-title">Volnewmer</h3><p class="tec-desc">Utiliza radiofrequência de 6,78 MHz com resfriamento por água. Pode ser considerada quando a queixa é perda de firmeza da pele, inclusive no rosto e no pescoço.</p></div>
-    </article>
-    <article class="tec-card">
-      <div class="tec-body"><div class="tec-kicker">Laser fracionado híbrido</div><h3 class="tec-title">Alma Hybrid</h3><p class="tec-desc">Combina CO₂ ablativo com laser não ablativo de 1.570 nm. Pode ser considerado em casos selecionados de cicatrizes de acne, estrias, rugas e alterações de textura.</p></div>
-    </article>
-  </div>
-
-  <p class="tec-note">Imagens fornecidas pela clínica. A indicação de cada tecnologia depende de avaliação médica.</p>
-  <div class="tec-video" aria-labelledby="etherea-video-title">
-    <h3 id="etherea-video-title">Conheça o Etherea-MX</h3>
-    <iframe src="https://www.youtube-nocookie.com/embed/DgsZXXZk90k"
-      title="Dra. Ilana Dornelas apresenta o Laser Etherea-MX"
-      width="640" height="360" loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    <p>Dra. Ilana Dornelas explica a tecnologia e suas aplicações, conforme avaliação médica.</p>
-  </div>
-  <div class="tec-cta"><a class="btn-ghost" href="/lasers-sao-paulo/">Conheça os lasers e tecnologias →</a> <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar uma avaliação</a></div>
-</section>
-
-<!-- O QUE VOCÊ VAI ENCONTRAR -->
-<section class="section-encontrar">
-  <p class="section-label" style="text-align:center">O que você irá encontrar</p>
-  <h2 class="section-title" style="text-align:center;margin-bottom:3rem">Estrutura &<br><em>Diferenciais</em></h2>
-  <div class="encontrar-grid">
-    <div class="encontrar-card">
-      <div class="encontrar-icon">◈</div>
-      <h3 class="encontrar-title">Tecnologia</h3>
-      <p class="encontrar-desc">Recursos e tecnologias utilizados conforme avaliação e indicação médica.</p>
-    </div>
-    <div class="encontrar-card">
-      <div class="encontrar-icon">✦</div>
-      <h3 class="encontrar-title">Infraestrutura</h3>
-      <p class="encontrar-desc">Consultório moderno e acolhedor, com privacidade e conforto.</p>
-    </div>
-    <div class="encontrar-card">
-      <div class="encontrar-icon">◎</div>
-      <h3 class="encontrar-title">Atualização</h3>
-      <p class="encontrar-desc">Atualização profissional contínua em cursos, congressos e eventos médicos.</p>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section id="faq" class="section-faq">
   <p class="section-label" style="text-align:center">Tire suas dúvidas</p>
@@ -803,7 +868,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span>Os resultados dos procedimentos estéticos são naturais?</span>
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-answer">Sim. A filosofia da Dra. Ilana é a harmonização com naturalidade — realçar os traços da paciente respeitando sua anatomia, sem resultados artificiais ou exagerados.</div>
+      <div class="faq-answer">A abordagem busca respeitar a anatomia e as características individuais. A indicação e os possíveis resultados variam conforme cada caso.</div>
     </div>
     <div class="faq-item">
       <button class="faq-question" onclick="toggleFaq(this)">
@@ -834,20 +899,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="section-label" style="text-align:center">Nas redes sociais</p>
   <h2 class="section-title" style="text-align:center;margin-bottom:0.5rem">Conheça o<br><em>Instagram</em></h2>
   <p class="insta-handle">@drailanadornelas</p>
-  <div class="insta-grid">
-    <div class="insta-placeholder" role="img" aria-label="Post do Instagram" loading="lazy"></div>
-    <div class="insta-placeholder" role="img" aria-label="Post do Instagram" loading="lazy"></div>
-    <div class="insta-placeholder" role="img" aria-label="Post do Instagram" loading="lazy"></div>
-    <div class="insta-placeholder" role="img" aria-label="Post do Instagram" loading="lazy"></div>
-    <div class="insta-placeholder" role="img" aria-label="Post do Instagram" loading="lazy"></div>
-    <div class="insta-placeholder" role="img" aria-label="Post do Instagram" loading="lazy"></div>
-  </div>
+  <p class="insta-summary">Acompanhe conteúdos educativos, explicações da médica e novidades do atendimento.</p>
   <a href="https://instagram.com/drailanadornelas" target="_blank" class="btn-outline-gold">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
     Ver no Instagram
   </a>
 </section>
 
+
+<section class="final-appointment" aria-labelledby="final-appointment-title">
+  <p class="section-label">Atendimento particular em São Paulo</p>
+  <h2 id="final-appointment-title" class="section-title">Agende sua <em>consulta</em></h2>
+  <p>Escolha um horário disponível ou converse com a equipe para esclarecer dúvidas sobre o atendimento.</p>
+  <div class="final-appointment-actions">
+    <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar consulta particular</a>
+    <a class="btn-ghost" href="https://wa.me/5511925243636?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta.">Falar com a equipe</a>
+  </div>
+</section>
 
 <footer>
   <div class="footer-logo">
