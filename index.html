@@ -239,6 +239,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 .tec-cta { text-align:center; margin-top:34px; }
 
+/* Vídeo explicativo do Etherea-MX: mantém a grade original intacta. */
+.tec-video {
+  width: min(720px, 100%);
+  margin: 34px auto 0;
+  padding: clamp(16px, 3vw, 28px);
+  background: #FAF8F5;
+  border: 1px solid rgba(184,151,106,.18);
+  border-radius: 4px;
+  text-align: center;
+}
+.tec-video h3 {
+  margin: 0 0 14px;
+  color: #3F372F;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 400;
+}
+.tec-video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #1A1410;
+}
+.tec-video p {
+  margin: 12px 0 0;
+  color: #675D53;
+  font-family: Montserrat, sans-serif;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+
 @media (max-width:980px) {
   .tec-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .tec-card:nth-child(7) {
@@ -710,6 +744,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <p class="tec-note">Imagens fornecidas pela clínica. A indicação de cada tecnologia depende de avaliação médica.</p>
+  <div class="tec-video" aria-labelledby="etherea-video-title">
+    <h3 id="etherea-video-title">Conheça o Etherea-MX</h3>
+    <iframe src="https://www.youtube-nocookie.com/embed/DgsZXXZk90k"
+      title="Dra. Ilana Dornelas apresenta o Laser Etherea-MX"
+      width="640" height="360" loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <p>Dra. Ilana Dornelas explica a tecnologia e suas aplicações, conforme avaliação médica.</p>
+  </div>
   <div class="tec-cta"><a class="btn-ghost" href="/lasers-sao-paulo/">Conheça os lasers e tecnologias →</a> <a class="btn-primary" href="https://www.doctoralia.com.br/z/WUoyZS">Agendar uma avaliação</a></div>
 </section>
 
