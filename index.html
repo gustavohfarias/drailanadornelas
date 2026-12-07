@@ -366,6 +366,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hero-actions a,.final-appointment-actions a { min-height:44px; }
 }
 
+
+/* Cards editoriais: imagens independentes do conteúdo, sem sobreposição. */
+.section-especialidades { padding-inline:clamp(18px,5vw,76px); }
+.section-especialidades .esp-header { width:min(1160px,100%); margin:0 auto 32px; text-align:center; }
+.section-especialidades .esp-cards {
+  width:min(1160px,100%); margin:0 auto; background:transparent;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch;
+}
+.section-especialidades .esp-card-img {
+  display:flex; flex-direction:column; height:auto!important; min-height:0!important;
+  aspect-ratio:auto!important; background:#FAF8F5; border:1px solid var(--border);
+  border-radius:5px; overflow:hidden;
+}
+.section-especialidades .esp-card-photo {
+  position:static; inset:auto; display:block; width:100%; height:auto;
+  aspect-ratio:3/2; object-fit:cover; object-position:center!important; transform:none!important;
+  flex:none; background:#F2EDE6;
+}
+.section-especialidades .esp-card-img:nth-child(3) .esp-card-photo {
+  object-fit:contain; padding:12px; box-sizing:border-box;
+}
+.section-especialidades .esp-card-content {
+  position:static; display:flex; flex-direction:column; flex:1; padding:24px;
+  color:var(--text); min-width:0;
+}
+.section-especialidades .esp-card-tag {
+  align-self:flex-start; color:var(--gold-dark); border:0; padding:0;
+  font-size:.67rem; line-height:1.5; letter-spacing:.12em;
+}
+.section-especialidades .esp-card-title {
+  color:var(--text); font-size:clamp(1.45rem,2.4vw,1.9rem); text-shadow:none;
+}
+.section-especialidades .esp-card-desc {
+  color:var(--text-sec); font-size:.9rem; line-height:1.65; text-shadow:none; margin:0 0 16px;
+}
+.section-especialidades .esp-card-link {
+  margin-top:auto; color:var(--gold-dark); background:transparent; border:1px solid var(--gold-dark);
+  text-shadow:none; padding:10px 12px; white-space:normal; line-height:1.5;
+}
+.section-especialidades .esp-card-link:hover { background:#F2EDE6; transform:none; }
+.section-especialidades .esp-card-link:focus-visible { outline:2px solid var(--gold-dark); outline-offset:3px; }
+@media(max-width:980px) { .section-especialidades .esp-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) {
+  .section-especialidades .esp-cards { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .section-especialidades .esp-card-content { padding:20px; }
+}
+
 </style>
 
 </head>
@@ -450,8 +497,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="esp-cards">
     <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/estetica-facial.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de cuidado facial">
-      <div class="esp-card-overlay"></div>
+      <img class="esp-card-photo" src="assets/images/cards/estetica-facial-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de cuidado facial">
       <div class="esp-card-content">
         <div class="esp-card-tag">Para o seu rosto</div>
         <h3 class="esp-card-title">Estética Facial</h3>
@@ -460,8 +506,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="esp-card-img esp-card-img--destaque">
-      <img class="esp-card-photo" src="assets/images/cards/saude-capilar.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de avaliação dos cabelos e couro cabeludo">
-      <div class="esp-card-overlay"></div>
+      <img class="esp-card-photo" src="assets/images/cards/saude-capilar-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de avaliação dos cabelos e couro cabeludo">
       <div class="esp-card-content">
         <div class="esp-card-tag esp-card-tag--gold">Cabelos e couro cabeludo</div>
         <h3 class="esp-card-title">Saúde Capilar</h3>
@@ -471,8 +516,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/laser-tecnologia.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de tecnologia aplicada ao cuidado da pele">
-      <div class="esp-card-overlay"></div>
+      <img class="esp-card-photo" src="assets/images/tecnologias/etherea-mx.webp" width="640" height="480" loading="lazy" alt="Equipamento Etherea-MX">
       <div class="esp-card-content">
         <div class="esp-card-tag">Tecnologia</div>
         <h3 class="esp-card-title">Laser & Tecnologia</h3>
@@ -482,8 +526,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/avaliacao-pele.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de avaliação clínica da pele">
-      <div class="esp-card-overlay"></div>
+      <img class="esp-card-photo" src="assets/images/cards/avaliacao-pele-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de avaliação clínica da pele">
       <div class="esp-card-content">
         <div class="esp-card-tag">Clínica</div>
         <h3 class="esp-card-title">Avaliação da Pele</h3>
@@ -493,8 +536,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/procedimentos-pele.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de procedimento realizado na pele">
-      <div class="esp-card-overlay"></div>
+      <img class="esp-card-photo" src="assets/images/cards/procedimentos-pele-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de materiais para procedimentos médicos">
       <div class="esp-card-content">
         <div class="esp-card-tag">Procedimentos</div>
         <h3 class="esp-card-title">Procedimentos na Pele</h3>
@@ -503,8 +545,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="esp-card-img">
-      <img class="esp-card-photo" src="assets/images/cards/skincare.webp" width="1200" height="675" loading="lazy" alt="Imagem ilustrativa de produtos de cuidados com a pele">
-      <div class="esp-card-overlay"></div>
+      <img class="esp-card-photo" src="assets/images/cards/skincare-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de produtos de cuidados com a pele">
       <div class="esp-card-content">
         <div class="esp-card-tag">Skincare</div>
         <h3 class="esp-card-title">Skincare Personalizado</h3>
@@ -512,6 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
+  <p style="max-width:1100px;margin:16px auto 0;text-align:center;font-size:.8rem;color:#665c51">Imagens ilustrativas, exceto a fotografia do equipamento Etherea-MX.</p>
 </section>
 
 <!-- TECNOLOGIAS -->
