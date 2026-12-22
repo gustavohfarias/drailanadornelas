@@ -335,3 +335,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-dark);outline-
 .whatsapp-float{background:var(--obsidian);box-shadow:0 14px 34px rgba(26,20,16,.28)}
 @media(max-width:900px){.como-grid{grid-template-columns:1fr}.hero-content{padding:7.5rem 1.5rem 4rem}.hero-title{font-size:clamp(2.8rem,13vw,4.2rem)}.hero-actions{align-items:stretch}.hero-actions a{text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Revisão visual PR #6 */
+.section-especialidades .esp-card-content{background:#FAF8F5}
+.btn-outline{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;border:1px solid var(--gold-dark);color:var(--gold-dark);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.btn-outline:hover{background:var(--warm);color:var(--obsidian)}
+.tec-card:not(:has(.tec-media)) .tec-body{padding-top:2rem}
+.tec-card:not(:has(.tec-media)) .tec-body::before{content:'ID';display:grid;place-items:center;height:180px;margin:-.5rem 0 1.5rem;background:var(--warm);color:var(--gold-dark);font-family:var(--font-serif);font-size:3rem;letter-spacing:.08em}
+@media(max-width:900px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .hero-content{order:1;padding:7rem 1.5rem 2.5rem;max-width:none}
+  .hero-bg{position:relative;order:2;inset:auto;width:100%;height:min(112vw,460px);flex:none}
+  .hero-photo{object-position:50% 18%}
+  .hero-overlay{background:linear-gradient(to bottom,var(--cream) 0%,rgba(250,248,245,0) 18%)}
+  .hero-scroll{display:none}
+  .hero-actions{padding-right:4.5rem}
+  .hero-sub{line-height:1.6}
+}
