@@ -300,3 +300,38 @@ footer{padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space
   .hero{min-height:auto;padding:4rem 0}
   .hero-content{padding:4rem 1.5rem 2rem}
 }
+
+
+/* ── Refinamento editorial 2026-12: pele, corpo e cabelos ── */
+:root{--font-body:15px;--font-label:11px;--ls-label:.28em}
+body{font-weight:400;line-height:1.65}
+.section-label,.hero-eyebrow{color:var(--gold-dark);font-weight:600}
+.hero{background:linear-gradient(105deg,var(--cream) 0%,var(--warm) 58%,var(--surface) 100%)}
+.hero-content{max-width:680px;padding:9rem 5rem 7rem}
+.hero-title{font-size:clamp(3.4rem,6.2vw,5.6rem);color:var(--obsidian)}
+.hero-title em,.section-title em{color:var(--gold-dark)}
+.hero-desc{font-size:1.02rem;line-height:1.85;color:var(--text);max-width:520px}
+.hero-particular{color:var(--gold-dark);border-color:var(--gold-dark);background:rgba(250,248,245,.72);font-weight:600}
+.btn-primary,.nav-cta,.mobile-cta{font-size:.72rem;letter-spacing:.16em;font-weight:600}
+.btn-primary{background:var(--obsidian);color:var(--cream);padding:1.05rem 1.7rem}
+.btn-primary:hover{background:var(--gold-dark)}
+.btn-ghost{font-size:.72rem;letter-spacing:.14em;color:var(--text);font-weight:600}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px}
+.esp-cards{gap:14px;background:transparent;padding:0 clamp(20px,4vw,64px)}
+.esp-card-img{border-radius:2px;box-shadow:0 18px 45px rgba(26,20,16,.10)}
+.esp-card-content{padding:2.2rem;background:linear-gradient(to top,rgba(26,20,16,.88),rgba(26,20,16,0))}
+.esp-card-desc{font-size:.95rem;line-height:1.75}
+.section-como-funciona{padding:clamp(72px,8vw,118px) clamp(22px,5vw,76px);background:var(--obsidian);color:var(--cream)}
+.como-inner{max-width:1160px;margin:0 auto}
+.section-como-funciona .section-title{color:var(--cream)}
+.section-como-funciona .section-label{color:var(--gold-pale)}
+.como-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:3rem 0}
+.como-step{border-top:1px solid rgba(212,184,150,.55);padding-top:1.4rem}
+.como-step span{font-family:var(--font-serif);font-size:2rem;color:var(--gold-pale)}
+.como-step h3{font-family:var(--font-serif);font-size:1.65rem;font-weight:500;margin:.6rem 0}
+.como-step p{color:rgba(250,248,245,.86);line-height:1.8}
+.section-como-funciona .btn-primary{background:var(--cream);color:var(--obsidian)}
+.section-como-funciona .btn-primary:hover{background:var(--gold-pale)}
+.whatsapp-float{background:var(--obsidian);box-shadow:0 14px 34px rgba(26,20,16,.28)}
+@media(max-width:900px){.como-grid{grid-template-columns:1fr}.hero-content{padding:7.5rem 1.5rem 4rem}.hero-title{font-size:clamp(2.8rem,13vw,4.2rem)}.hero-actions{align-items:stretch}.hero-actions a{text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
