@@ -229,3 +229,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, true);
 })();
+
+// ── Interface V2: reveal leve ao rolar ──
+document.addEventListener('DOMContentLoaded', function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.esp-card-img,.tec-card,.como-step,.encontrar-card,.loc-unit,.lp-card,.trust-strip div,.sobre-content,.preo-left,.preo-right');
+  if (reduce || !('IntersectionObserver' in window)) return;
+  els.forEach(function (el, i) {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 3) * 70 + 'ms';
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+});

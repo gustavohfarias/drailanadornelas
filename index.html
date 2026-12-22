@@ -396,7 +396,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </style>
 
 </head>
-<body>
+<body class="v2">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52NNBG28"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -453,14 +453,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-overlay"></div>
   </div>
   <div class="hero-content">
-    <p class="hero-eyebrow">Pele · Corpo · Cabelos</p>
-    <h1 class="hero-title">Dra. Ilana Dornelas<br><em>Saúde da pele, do corpo e dos cabelos</em></h1>
+    <p class="hero-eyebrow"><span></span>Pele · Corpo · Cabelos</p>
+    <h1 class="hero-title"><span class="hero-name">Dra. Ilana<br>Dornelas</span><em>Saúde da pele,<br>do corpo e<br>dos cabelos</em></h1>
     <p class="hero-sub">Médica · CRM-SP 283715 · São Paulo</p>
     <p class="hero-particular">Atendimento particular na Vila Olímpia e em Moema</p>
     <p class="hero-desc">Escuta, precisão e discrição em um cuidado médico individualizado — com naturalidade e tecnologias selecionadas somente após avaliação.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="https://wa.me/5511925243636?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.">Agendar avaliação pelo WhatsApp</a>
-      <a class="btn-ghost" href="https://www.doctoralia.com.br/z/WUoyZS">Ver horários na Doctoralia</a>
+      <a class="btn-secondary" href="#como-funciona">Como funciona a avaliação</a>
+      <a class="hero-doctoralia" href="https://www.doctoralia.com.br/z/WUoyZS">Ver horários na Doctoralia →</a>
 
     </div>
   </div>
@@ -469,24 +470,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<div class="trust-strip" aria-label="Diferenciais do atendimento">
+  <div><strong>Atendimento particular</strong><span>Com agendamento prévio</span></div>
+  <div><strong>Avaliação individualizada</strong><span>Sem protocolo pronto</span></div>
+  <div><strong>Vila Olímpia · Moema</strong><span>Dois endereços em São Paulo</span></div>
+  <div><strong>Tecnologia com indicação</strong><span>Somente após avaliação médica</span></div>
+</div>
+
 <!-- ESPECIALIDADES -->
 <section id="especialidades" class="section-especialidades">
   <div class="esp-header">
-    <p class="section-label">Áreas de atuação</p>
+    <p class="section-label"><b>01</b> Áreas de atuação</p>
     <h2 class="section-title">Pele, corpo<br><em>e cabelos</em></h2>
   </div>
   <div class="esp-cards">
-    <div class="esp-card-img">
+    <div class="esp-card-img" data-num="01">
       <img class="esp-card-photo" src="assets/images/cards/estetica-facial-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de cuidado facial">
       <div class="esp-card-content">
         <div class="esp-card-tag">ID Face</div>
         <h3 class="esp-card-title">Pele e rosto</h3>
         <p class="esp-card-desc">Manchas, acne, cicatrizes, firmeza e linhas de expressão avaliados em conjunto, sem protocolo pronto.</p>
-        <a class="esp-card-link" href="/avaliacao-dermatologica-sao-paulo/">Conhecer a avaliação da pele →</a>
+        <a class="esp-card-link" href="/acne-e-cicatrizes-sao-paulo/">Acne e cicatrizes →</a>
+        <a class="esp-card-link" href="/manchas-e-melasma-sao-paulo/">Manchas e melasma →</a>
       </div>
     </div>
 
-    <div class="esp-card-img esp-card-img--destaque">
+    <div class="esp-card-img esp-card-img--destaque" data-num="02">
       <img class="esp-card-photo" src="assets/images/cards/saude-capilar-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de avaliação dos cabelos e couro cabeludo">
       <div class="esp-card-content">
         <div class="esp-card-tag esp-card-tag--gold">ID Hair</div>
@@ -496,7 +505,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="esp-card-img">
+    <div class="esp-card-img" data-num="03">
       <img class="esp-card-photo" src="assets/images/tecnologias/etherea-mx.webp" width="640" height="480" loading="lazy" alt="Equipamento Etherea-MX">
       <div class="esp-card-content">
         <div class="esp-card-tag">Tecnologia</div>
@@ -506,17 +515,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="esp-card-img">
+    <div class="esp-card-img" data-num="04">
       <img class="esp-card-photo" src="assets/images/cards/avaliacao-pele-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de avaliação clínica da pele">
       <div class="esp-card-content">
         <div class="esp-card-tag">Clínica</div>
         <h3 class="esp-card-title">Avaliação da Pele</h3>
         <p class="esp-card-desc">Avaliação médica de acne, manchas, rosácea, dermatites, irritações e outras alterações da pele.</p>
         <a class="esp-card-link" href="/avaliacao-dermatologica-sao-paulo/">Saiba mais sobre avaliação dermatológica →</a>
+        <a class="esp-card-link" href="/manchas-e-melasma-sao-paulo/">Manchas e melasma →</a>
       </div>
     </div>
 
-    <div class="esp-card-img">
+    <div class="esp-card-img" data-num="05">
       <img class="esp-card-photo" src="assets/images/cards/procedimentos-pele-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de materiais para procedimentos médicos">
       <div class="esp-card-content">
         <div class="esp-card-tag">ID Body</div>
@@ -526,7 +536,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="esp-card-img">
+    <div class="esp-card-img" data-num="06">
       <img class="esp-card-photo" src="assets/images/cards/skincare-editorial.webp" width="1200" height="800" loading="lazy" alt="Imagem ilustrativa de produtos de cuidados com a pele">
       <div class="esp-card-content">
         <div class="esp-card-tag">Skincare</div>
@@ -541,7 +551,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- TECNOLOGIAS -->
 <section id="tecnologias" class="section-tecnologias" aria-labelledby="tecnologias-title">
   <div class="tec-header">
-    <p class="section-label">Recursos disponíveis</p>
+    <p class="section-label"><b>02</b> Recursos disponíveis</p>
     <h2 id="tecnologias-title" class="section-title">Tecnologia a serviço<br><em>da sua queixa</em></h2>
     <p class="tec-intro">Nenhum aparelho vem antes do diagnóstico. Na avaliação, a Dra. Ilana entende a queixa — manchas, cicatrizes, flacidez, textura ou queda de cabelo — e só então indica, se fizer sentido, a tecnologia e o protocolo.</p>
   </div>
@@ -598,7 +608,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sobre-crm">CRM-SP 283715</div>
     </div>
     <div class="sobre-content">
-      <p class="section-label">Conheça a médica</p>
+      <p class="section-label"><b>03</b> Conheça a médica</p>
       <h2 class="section-title">Dra. Ilana<br><em>Dornelas</em></h2>
       <p class="sobre-text">Médica com atuação voltada à <strong>saúde da pele, do corpo, dos cabelos e do couro cabeludo</strong>, com tecnologias aplicadas somente quando há indicação.</p>
       <p class="sobre-text">Atendimento com abordagem individualizada — cada paciente recebe avaliação médica e um plano de cuidados definido de acordo com suas necessidades.</p>
@@ -627,7 +637,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="preocupacoes" class="section-preocupacoes">
   <div class="preo-inner">
     <div class="preo-left">
-      <p class="section-label">Você se identifica?</p>
+      <p class="section-label"><b>04</b> Você se identifica?</p>
       <h2 class="section-title">Entendo suas<br><em>preocupações...</em></h2>
       <ul class="preo-list">
         <li>Sua pele não está mais tão firme e luminosa como antes</li>
@@ -676,7 +686,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- COMO FUNCIONA -->
 <section id="como-funciona" class="section-como-funciona" aria-labelledby="como-funciona-title">
   <div class="como-inner">
-    <p class="section-label">Primeiro passo</p>
+    <p class="section-label"><b>05</b> Primeiro passo</p>
     <h2 id="como-funciona-title" class="section-title">Como funciona<br><em>a avaliação</em></h2>
     <div class="como-grid">
       <article class="como-step"><span>01</span><h3>Conversa com a equipe</h3><p>Você chama no WhatsApp, conta sua queixa principal e a equipe informa o valor da consulta e os próximos passos.</p></article>
